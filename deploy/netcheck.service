@@ -1,0 +1,21 @@
+[Unit]
+Description=cs-netcheck MCP Server (read-only network diagnostics)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/cs-netcheck
+ExecStart=/home/ubuntu/cs-netcheck/.venv/bin/python -m netcheck.server
+Restart=always
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+# Environment=NETCHECK_ALLOWED_HOSTS=your-server.example.com,your-server.example.com:*
+# Environment=NETCHECK_ALLOWED_ORIGINS=https://your-server.example.com
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
